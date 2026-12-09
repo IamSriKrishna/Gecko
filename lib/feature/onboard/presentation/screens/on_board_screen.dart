@@ -1,10 +1,19 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gecko/feature/onboard/presentation/widgets/on_board_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnBoardScreen extends StatelessWidget {
-  const new({super.key});
+  const OnBoardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(20.r),
+          child: Column(children: [OnBoardHeading()]),
+        ),
+      ),
+    );
   }
 }

@@ -19,4 +19,10 @@ class ThemeBloc extends Cubit<ThemeState> {
 
     emit(state.copyWith(themeMode: themeMode));
   }
+
+  Future<void> changeTheme(ThemeMode themeMode) async {
+    await sharedPreferences.setString(CacheKey.themeKey, themeMode.name);
+
+    emit(state.copyWith(themeMode: themeMode));
+  }
 }
