@@ -164,15 +164,12 @@ class OnBoardCard extends StatelessWidget {
                     vertical: 9.h,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF14221E),
+                    color: context.color.onSecondaryContainer,
                     borderRadius: BorderRadius.circular(25.r),
                   ),
                   child: Text(
                     'Sample portfolio',
-                    style: TextStyle(
-                      fontSize: 11.sp,
-                      color: const Color(0xFFB8C2BA),
-                    ),
+                    style: context.textStyles.bodyMedium,
                   ),
                 ),
               ),

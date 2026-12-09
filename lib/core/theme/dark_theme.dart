@@ -14,12 +14,15 @@ class DarkTheme {
       colorScheme: ColorScheme.dark(
         primary: AppColor.darkPrimary,
         onPrimary: AppColor.darkTextPrimary,
+        onPrimaryFixedVariant: AppColor.darkPrimary,
+        onPrimaryFixed: AppColor.darkPrimary,
         secondary: AppColor.darkTextSecondary,
         tertiaryContainer: AppColor.darklineColor,
         onSecondary: AppColor.darkUnSelectedText,
         tertiary: AppColor.darklineGreen,
         onSecondaryContainer: AppColor.darkonCardColor,
         onTertiary: AppColor.darklineRed,
+        onTertiaryFixed: AppColor.darkcommentColor
       ),
     );
   }

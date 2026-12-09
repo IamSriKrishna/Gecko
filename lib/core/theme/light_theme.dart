@@ -14,12 +14,15 @@ class LightTheme {
       colorScheme: ColorScheme.light(
         primary: AppColor.lightPrimary,
         onPrimary: AppColor.lightTextPrimary,
+        onPrimaryFixed: AppColor.lightTextPrimary,
+        onPrimaryFixedVariant: AppColor.lightOnPrimary,
         secondary: AppColor.lightTextSecondary,
         onSecondary: AppColor.lightUnSelectedText,
         tertiary: AppColor.lightlineGreen,
         onTertiary: AppColor.lightlineRed,
         onSecondaryContainer: AppColor.lightonCardColor,
         tertiaryContainer: AppColor.lightineColor,
+        onTertiaryFixed: AppColor.lightcommentColor
       ),
     );
   }
