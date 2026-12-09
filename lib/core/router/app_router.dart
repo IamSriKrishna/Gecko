@@ -1,6 +1,6 @@
 import 'package:gecko/core/functions/custom_transition.dart';
 import 'package:gecko/core/router/route_key.dart';
-import 'package:gecko/feature/home/presentation/screens/dashboard.dart';
+import 'package:gecko/feature/home/presentation/screens/dashboard_init.dart';
 import 'package:gecko/feature/onboard/presentation/screens/on_board_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,7 +29,7 @@ class AppRouter {
         path: '/${RouteKey.dashboard}',
         name: RouteKey.dashboard,
         pageBuilder: (context, state) {
-          return customTransition(state: state, child: Dashboard());
+          return customTransition(state: state, child: DashboardInit());
         },
       ),
     ],

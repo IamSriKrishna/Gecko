@@ -106,7 +106,7 @@ packages:
     source: hosted
     version: "1.1.8"
   equatable:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: equatable
       sha256: ea36e500cbf0ec18361deabca755434f73e42fe53c5130021c7e2d6b5ebe1702
@@ -197,6 +197,22 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  get_it:
+    dependency: "direct main"
+    description:
+      name: get_it
+      sha256: "2b5c6b077aad30bba9782178baff6076a2044141f1d5f2f15b43bca3fbe74874"
+      url: "https://pub.dev"
+    source: hosted
+    version: "9.3.0"
+  glass_bottom_navigation_bar:
+    dependency: "direct main"
+    description:
+      name: glass_bottom_navigation_bar
+      sha256: "457378e897edd54438cfaa025d463ecd7d16608f86e9561f315dde94aa4ee05f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.5"
   go_router:
     dependency: "direct main"
     description:
