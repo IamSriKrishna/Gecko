@@ -140,8 +140,6 @@ class OnBoardCard extends StatelessWidget {
                   ),
                 ),
               ),
-
-              // Currency selector
               Positioned(
                 top: constraints.maxHeight * 0.25,
                 right: 25.w,
@@ -153,8 +151,6 @@ class OnBoardCard extends StatelessWidget {
                   ),
                 ),
               ),
-
-              // Portfolio badge
               Positioned(
                 bottom: 45.h,
                 right: 10.w,

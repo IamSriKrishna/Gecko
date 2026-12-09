@@ -14,6 +14,7 @@ class AppColor {
   static const lightlineRed = Color.fromRGBO(229, 120, 120, 1);
   static const lightineColor = Color.fromRGBO(212, 224, 213, 1);
   static const lightcommentColor = Color.fromRGBO(83, 104, 93, 1);
+  static const lightCardWhite = Color.fromRGBO(255, 255, 255, 1);
 
 
   static const darkBackground = Color.fromRGBO(12, 16, 16, 1);
