@@ -15,9 +15,10 @@ class DarkTheme {
         primary: AppColor.darkPrimary,
         onPrimary: AppColor.darkTextPrimary,
         secondary: AppColor.darkTextSecondary,
+        tertiaryContainer: AppColor.darklineColor,
         onSecondary: AppColor.darkUnSelectedText,
         tertiary: AppColor.darklineGreen,
-        onSecondaryContainer:AppColor.darkonCardColor,
+        onSecondaryContainer: AppColor.darkonCardColor,
         onTertiary: AppColor.darklineRed,
       ),
     );

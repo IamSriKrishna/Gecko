@@ -18,7 +18,8 @@ class LightTheme {
         onSecondary: AppColor.lightUnSelectedText,
         tertiary: AppColor.lightlineGreen,
         onTertiary: AppColor.lightlineRed,
-        onSecondaryContainer:AppColor.lightonCardColor,
+        onSecondaryContainer: AppColor.lightonCardColor,
+        tertiaryContainer: AppColor.lightineColor,
       ),
     );
   }

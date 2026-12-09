@@ -11,6 +11,7 @@ class AppColor {
   static const lightonCardColor = Color.fromRGBO(232, 239, 233, 1);
   static const lightlineGreen = Color.fromRGBO(38, 112, 68, 1);
   static const lightlineRed = Color.fromRGBO(229, 120, 120, 1);
+  static const lightineColor = Color.fromRGBO(212, 224, 213, 1);
 
 
   static const darkBackground = Color.fromRGBO(12, 16, 16, 1);
@@ -21,4 +22,5 @@ class AppColor {
   static const darklineGreen = Color.fromRGBO(183, 247, 107, 1);
   static const darkonCardColor = Color.fromRGBO(23, 33, 29, 1);
   static const darklineRed = Color.fromRGBO(229, 120, 120, 1);
+  static const darklineColor = Color.fromRGBO(45, 63, 52, 1);
 }
