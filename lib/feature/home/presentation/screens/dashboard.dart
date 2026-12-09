@@ -22,8 +22,10 @@ class Dashboard extends StatelessWidget {
           body: const HomeScreen(),
           bottomNavigationBar: GlassNavBar(
             height: 48.h,
+            borderColor: Colors.black.withOpacity(0.1),
             currentIndex: state.index,
-            selectedColor: context.theme.colorScheme.primary,
+            selectedColor: context.theme.colorScheme.onPrimaryFixed,
+            unselectedColor: context.theme.colorScheme.onPrimaryFixed,
             onTap: (index) {
               context.read<DashboardBloc>().add(
                 UpdateDashboardIndex(index: index),
