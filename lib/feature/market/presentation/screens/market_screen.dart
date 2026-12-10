@@ -2,7 +2,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gecko/core/widgets/custom_appbar.dart';
 import 'package:gecko/feature/market/presentation/widgets/market_asset_list.dart';
 import 'package:gecko/feature/market/presentation/widgets/market_data_note.dart';
-import 'package:gecko/feature/market/presentation/widgets/market_header.dart';
 import 'package:gecko/feature/market/presentation/widgets/market_overview_section.dart';
 import 'package:material_ui/material_ui.dart';
 
