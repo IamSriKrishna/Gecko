@@ -2,6 +2,7 @@ import 'package:gecko/core/cache/app_database.dart';
 import 'package:gecko/core/cache/wallet_data_source.dart';
 import 'package:gecko/core/cache/wishlist_data_source.dart';
 import 'package:gecko/core/di/home_injection.dart';
+import 'package:gecko/core/di/market_injection.dart';
 import 'package:gecko/core/network/dio_client.dart';
 import 'package:get_it/get_it.dart';
 import 'package:sembast/sembast.dart';
@@ -16,6 +17,7 @@ Future<void> initDependencies({
   sl.registerSingleton<SharedPreferences>(preferences);
   await _initCore(apiKey);
   initHomeDependencies();
+  initMarketDependencies();
 }
 
 Future<void> _initCore(String apiKey) async {

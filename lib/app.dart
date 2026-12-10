@@ -9,6 +9,8 @@ import 'package:gecko/core/theme/light_theme.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_bloc.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_bloc.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_event.dart';
+import 'package:gecko/feature/market/presentation/bloc/market_overview_bloc.dart';
+import 'package:gecko/feature/market/presentation/bloc/market_overview_event.dart';
 import 'package:hint_kit/hint_kit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,6 +34,10 @@ class MyApp extends StatelessWidget {
                 BlocProvider(
                   create: (_) =>
                       sl<MarketWatchBloc>()..add(const LoadMarketWatchCoins()),
+                ),
+                BlocProvider(
+                  create: (_) =>
+                      sl<MarketOverviewBloc>()..add(const LoadMarketOverview()),
                 ),
               ],
               child: TourScope(
