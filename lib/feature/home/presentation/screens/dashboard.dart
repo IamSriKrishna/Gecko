@@ -7,6 +7,7 @@ import 'package:gecko/feature/home/presentation/bloc/dashboard_bloc.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_event.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_state.dart';
 import 'package:gecko/feature/home/presentation/screens/home_screen.dart';
+import 'package:gecko/feature/explore/presentation/screens/explore_screen.dart';
 import 'package:gecko/feature/market/presentation/screens/market_screen.dart';
 import 'package:gecko/feature/wallet/presentation/screens/wallet_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,6 +27,7 @@ class Dashboard extends StatelessWidget {
               switch (state.index) {
                 1 => const MarketScreen(),
                 2 => const WalletScreen(),
+                3 => const ExploreScreen(),
                 _ => const HomeScreen(),
               },
               Positioned(
