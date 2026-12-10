@@ -79,7 +79,7 @@ class CoinDetailHeader extends StatelessWidget {
               child: Icon(
                 isFavorite ? Icons.star : Icons.star_border,
                 size: 21.r,
-                color: context.color.primary,
+                color: context.color.onPrimary,
               ),
             ),
           ),

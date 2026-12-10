@@ -17,12 +17,14 @@ class HomeWalletCard extends StatelessWidget {
   final double amount;
   final String currencyCode;
   final String currencySymbol;
+  final bool showTourTarget;
 
   const HomeWalletCard({
     super.key,
     this.amount = 0.00,
     this.currencyCode = 'USD',
     this.currencySymbol = '\$',
+    this.showTourTarget = true,
   });
 
   @override
@@ -44,12 +46,8 @@ class HomeWalletCard extends StatelessWidget {
                 final cardHeight = (cardWidth * 0.55).clamp(205.0, 260.0);
 
                 return Center(
-                  child: HintTarget(
-                    tour: 'onboarding',
-                    order: 3,
-                    title: 'Your wallet balance',
-                    description: 'Your balance starts at \$100 and updates after demo transactions.',
-                    child: SizedBox(
+                  child: _withTourTarget(
+                    SizedBox(
                       width: cardWidth,
                       height: cardHeight,
                       child: DecoratedBox(
@@ -145,6 +143,18 @@ class HomeWalletCard extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _withTourTarget(Widget child) {
+    if (!showTourTarget) return child;
+    return HintTarget(
+      tour: 'onboarding',
+      order: 3,
+      title: 'Your wallet balance',
+      description:
+          'Your balance starts at \$100 and updates after demo transactions.',
+      child: child,
     );
   }
 

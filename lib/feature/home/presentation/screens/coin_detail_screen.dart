@@ -93,7 +93,9 @@ class _CoinDetailScreenState extends State<CoinDetailScreen> {
                 ),
                 CoinTradeActions(
                   coin: coin,
-                  onTrade: () => _controller.showTradeMessage(context),
+                  onBuy: () => _controller.showTradeSheet(context, isBuy: true),
+                  onSell: () =>
+                      _controller.showTradeSheet(context, isBuy: false),
                 ),
               ],
             ),

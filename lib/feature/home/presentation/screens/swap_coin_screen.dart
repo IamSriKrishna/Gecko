@@ -5,18 +5,47 @@ import 'package:gecko/feature/home/presentation/widgets/swap_coin/swap_coin_bott
 import 'package:gecko/feature/home/presentation/widgets/swap_coin/swap_coin_preview.dart';
 import 'package:material_ui/material_ui.dart';
 
-class SwapCoinScreen extends StatelessWidget {
+class SwapCoinScreen extends StatefulWidget {
   const SwapCoinScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    const controller = SwapCoinController();
+  State<SwapCoinScreen> createState() => _SwapCoinScreenState();
+}
 
-    return Scaffold(
-      appBar: FlowAppBar(title: 'Swap', action: SwitchThemeBtn()),
-      body: const SafeArea(top: false, bottom: false, child: SwapCoinPreview()),
-      bottomNavigationBar: SwapCoinBottomBar(
-        onSimulate: () => controller.simulateSwap(context),
+class _SwapCoinScreenState extends State<SwapCoinScreen> {
+  final _controller = SwapCoinController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submitSwap() async {
+    final success = await _controller.submit(context);
+    if (!mounted || !success) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Swap completed successfully.')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _controller,
+      builder: (context, _) => Scaffold(
+        appBar: FlowAppBar(title: 'Swap', action: SwitchThemeBtn()),
+        body: SafeArea(
+          top: false,
+          bottom: false,
+          child: SwapCoinPreview(controller: _controller),
+        ),
+        bottomNavigationBar: SwapCoinBottomBar(
+          actionLabel: _controller.actionLabel,
+          isEnabled: _controller.canSwap,
+          isSubmitting: _controller.isSubmitting,
+          onSwap: _submitSwap,
+        ),
       ),
     );
   }

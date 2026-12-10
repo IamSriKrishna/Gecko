@@ -1,7 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gecko/core/theme/context_extension.dart';
+import 'package:gecko/feature/home/presentation/bloc/dashboard_bloc.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_bloc.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_event.dart';
 import 'package:gecko/feature/home/presentation/models/home_market_watch_models.dart';
+import 'package:gecko/feature/wallet/presentation/widgets/coin_trade_sheet.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -94,9 +97,31 @@ class CoinDetailController extends ChangeNotifier {
     context.read<MarketWatchBloc>().add(ToggleFavoriteCoin(coin.id));
   }
 
-  void showTradeMessage(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Trading will be available soon.')),
+  Future<void> showTradeSheet(
+    BuildContext context, {
+    required bool isBuy,
+  }) async {
+    final dashboardState = context.read<DashboardBloc>().state;
+    final completed = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: context.theme.scaffoldBackgroundColor,
+      builder: (_) => CoinTradeSheet(
+        coin: coin,
+        isBuy: isBuy,
+        cashBalance: dashboardState.balance,
+        heldQuantity: dashboardState.holdings[coin.id] ?? 0,
+      ),
     );
+
+    if (completed == true && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '${isBuy ? 'Bought' : 'Sold'} ${coin.symbol.toUpperCase()} successfully.',
+          ),
+        ),
+      );
+    }
   }
 }

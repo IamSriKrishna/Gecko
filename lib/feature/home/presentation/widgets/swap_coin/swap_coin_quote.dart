@@ -3,7 +3,9 @@ import 'package:gecko/core/theme/context_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SwapCoinQuote extends StatelessWidget {
-  const SwapCoinQuote({super.key});
+  const SwapCoinQuote({super.key, required this.rateLabel});
+
+  final String rateLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,7 @@ class SwapCoinQuote extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            'Illustrative quote',
+            'Current rate',
             style: context.textStyles.bodyMedium?.copyWith(
               color: context.color.onSecondary,
               fontSize: 12.sp,
@@ -25,7 +27,7 @@ class SwapCoinQuote extends StatelessWidget {
           ),
           const Spacer(),
           Text(
-            'Demo fee · \$0.00',
+            rateLabel,
             textAlign: TextAlign.end,
             style: context.textStyles.bodyMedium?.copyWith(
               color: context.color.onPrimary,

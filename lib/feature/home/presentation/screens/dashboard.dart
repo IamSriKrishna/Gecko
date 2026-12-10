@@ -8,6 +8,7 @@ import 'package:gecko/feature/home/presentation/bloc/dashboard_event.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_state.dart';
 import 'package:gecko/feature/home/presentation/screens/home_screen.dart';
 import 'package:gecko/feature/market/presentation/screens/market_screen.dart';
+import 'package:gecko/feature/wallet/presentation/screens/wallet_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Dashboard extends StatelessWidget {
@@ -22,7 +23,11 @@ class Dashboard extends StatelessWidget {
           body: Stack(
             fit: StackFit.expand,
             children: [
-              state.index == 1 ? const MarketScreen() : const HomeScreen(),
+              switch (state.index) {
+                1 => const MarketScreen(),
+                2 => const WalletScreen(),
+                _ => const HomeScreen(),
+              },
               Positioned(
                 left: 0,
                 right: 0,

@@ -5,6 +5,7 @@ enum WalletUpdateStatus { idle, saving, success, failure }
 class DashboardState extends Equatable {
   final int index;
   final double balance;
+  final Map<String, double> holdings;
   final bool isBalanceHidden;
   final WalletUpdateStatus walletUpdateStatus;
   final String? walletUpdateError;
@@ -12,6 +13,7 @@ class DashboardState extends Equatable {
   const new({
     required this.index,
     required this.balance,
+    this.holdings = const {},
     this.isBalanceHidden = false,
     this.walletUpdateStatus = WalletUpdateStatus.idle,
     this.walletUpdateError,
@@ -24,6 +26,7 @@ class DashboardState extends Equatable {
   DashboardState copyWith({
     int? index,
     double? balance,
+    Map<String, double>? holdings,
     bool? isBalanceHidden,
     WalletUpdateStatus? walletUpdateStatus,
     String? walletUpdateError,
@@ -32,6 +35,7 @@ class DashboardState extends Equatable {
     return DashboardState(
       index: index ?? this.index,
       balance: balance ?? this.balance,
+      holdings: holdings ?? this.holdings,
       isBalanceHidden: isBalanceHidden ?? this.isBalanceHidden,
       walletUpdateStatus: walletUpdateStatus ?? this.walletUpdateStatus,
       walletUpdateError: clearWalletUpdateError
@@ -44,6 +48,7 @@ class DashboardState extends Equatable {
   List<Object?> get props => [
     index,
     balance,
+    holdings,
     isBalanceHidden,
     walletUpdateStatus,
     walletUpdateError,
