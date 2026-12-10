@@ -1,14 +1,27 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gecko/core/di/injection_container.dart';
-import 'package:gecko/feature/home/presentation/bloc/dashboard_bloc.dart';
 import 'package:gecko/feature/home/presentation/screens/dashboard.dart';
+import 'package:hint_kit/hint_kit.dart';
 
-class DashboardInit extends StatelessWidget {
+class DashboardInit extends StatefulWidget {
   const new({super.key});
 
   @override
+  State<DashboardInit> createState() => _DashboardInitState();
+}
+
+class _DashboardInitState extends State<DashboardInit> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        Tour.read(context).start('onboarding', resume: true);
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (_) => sl<DashboardBloc>(), child: Dashboard());
+    return const Dashboard();
   }
 }

@@ -17,25 +17,37 @@ class Dashboard extends StatelessWidget {
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
         return Scaffold(
-          extendBody: true,
           backgroundColor: context.theme.scaffoldBackgroundColor,
-          body: const HomeScreen(),
-          bottomNavigationBar: GlassNavBar(
-            height: 48.h,
-            borderColor: Colors.black.withOpacity(0.1),
-            currentIndex: state.index,
-            selectedColor: context.theme.colorScheme.onPrimaryFixed,
-            unselectedColor: context.theme.colorScheme.onPrimaryFixed,
-            onTap: (index) {
-              context.read<DashboardBloc>().add(
-                UpdateDashboardIndex(index: index),
-              );
-            },
-            items: [
-              GlassNavItem(iconPath: AppImageKey.home, iconSize: 14.h),
-              GlassNavItem(iconPath: AppImageKey.market, iconSize: 14.h),
-              GlassNavItem(iconPath: AppImageKey.wallet, iconSize: 14.h),
-              GlassNavItem(iconPath: AppImageKey.explore, iconSize: 14.h),
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              const HomeScreen(),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: GlassNavBar(
+                  height: 48.h,
+                  tint: context.theme.brightness == Brightness.dark
+                      ? Colors.white.withValues(alpha: 0.08)
+                      : Colors.white.withValues(alpha: 0.58),
+                  borderColor: context.color.onPrimary.withValues(alpha: 0.12),
+                  currentIndex: state.index,
+                  selectedColor: context.color.tertiary,
+                  unselectedColor: context.color.onSecondary,
+                  onTap: (index) {
+                    context.read<DashboardBloc>().add(
+                      UpdateDashboardIndex(index: index),
+                    );
+                  },
+                  items: [
+                    GlassNavItem(iconPath: AppImageKey.home, iconSize: 14.h),
+                    GlassNavItem(iconPath: AppImageKey.market, iconSize: 14.h),
+                    GlassNavItem(iconPath: AppImageKey.wallet, iconSize: 14.h),
+                    GlassNavItem(iconPath: AppImageKey.explore, iconSize: 14.h),
+                  ],
+                ),
+              ),
             ],
           ),
         );

@@ -20,6 +20,7 @@ class DarkTheme {
         tertiaryContainer: AppColor.darklineColor,
         onSecondary: AppColor.darkUnSelectedText,
         tertiary: AppColor.darklineGreen,
+        onTertiaryContainer: AppColor.darkonCardColor,
         onSecondaryContainer: AppColor.darkonCardColor,
         onTertiary: AppColor.darklineRed,
         onTertiaryFixed: AppColor.darkcommentColor

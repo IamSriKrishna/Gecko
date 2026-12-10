@@ -20,6 +20,7 @@ class LightTheme {
         onSecondary: AppColor.lightUnSelectedText,
         tertiary: AppColor.lightlineGreen,
         onTertiary: AppColor.lightlineRed,
+        onTertiaryContainer: AppColor.lightCardWhite,
         onSecondaryContainer: AppColor.lightonCardColor,
         tertiaryContainer: AppColor.lightineColor,
         onTertiaryFixed: AppColor.lightcommentColor
