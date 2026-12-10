@@ -15,3 +15,20 @@ class UpdateDashboardIndex extends DashboardEvent {
   @override
   List<Object?> get props => [index];
 }
+
+class LoadWalletBalance extends DashboardEvent {
+  const LoadWalletBalance();
+}
+
+class AdjustWalletBalance extends DashboardEvent {
+  final double delta;
+
+  const AdjustWalletBalance({required this.delta});
+
+  @override
+  List<Object?> get props => [delta];
+}
+
+class ToggleBalanceVisibility extends DashboardEvent {
+  const ToggleBalanceVisibility();
+}

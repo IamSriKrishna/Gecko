@@ -1,12 +1,19 @@
+import 'dart:math' as math;
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gecko/core/theme/app_color.dart';
 import 'package:gecko/core/theme/context_extension.dart';
 import 'package:gecko/core/widgets/balance_chart.dart';
 import 'package:gecko/core/widgets/widget_space.dart';
-import 'package:intl/intl.dart';
+import 'package:gecko/feature/home/presentation/bloc/dashboard_bloc.dart';
+import 'package:gecko/feature/home/presentation/bloc/dashboard_state.dart';
+import 'package:gecko/feature/home/presentation/widgets/decorative_circle.dart';
+import 'package:hint_kit/hint_kit.dart';
+import 'package:gecko/core/controller/home_wallet_card_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
-class HomeWalletCard extends StatefulWidget {
+class HomeWalletCard extends StatelessWidget {
   final double amount;
   final String currencyCode;
   final String currencySymbol;
@@ -19,152 +26,192 @@ class HomeWalletCard extends StatefulWidget {
   });
 
   @override
-  State<HomeWalletCard> createState() => _HomeWalletCardState();
-}
-
-class _HomeWalletCardState extends State<HomeWalletCard> {
-  static const _movements = [
-    0.35,
-    0.40,
-    0.37,
-    0.46,
-    0.43,
-    0.52,
-    0.48,
-    0.55,
-    0.50,
-    0.62,
-    0.59,
-    0.68,
-    0.64,
-    0.68,
-    1.00,
-  ];
-
-  bool _hidden = false;
-
-  List<double> get _chartValues {
-    if (widget.amount <= 0) return List.filled(24, 0);
-    return _movements.map((v) => widget.amount * v).toList();
-  }
-
-  String _format(double value) => NumberFormat.currency(
-    symbol: widget.currencySymbol,
-    decimalDigits: 2,
-  ).format(value);
-
-  @override
   Widget build(BuildContext context) {
-    final onCard = AppColor.darkonCardColor;
+    return BlocBuilder<DashboardBloc, DashboardState>(
+      buildWhen: (previous, current) =>
+          previous.isBalanceHidden != current.isBalanceHidden ||
+          previous.balance != current.balance,
+      builder: (context, state) {
+        final onCard = AppColor.darkonCardColor;
+        final isHidden = state.isBalanceHidden;
 
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: EdgeInsets.only(left: 12.w, right: 12.w, top: 20.h),
-        child: Container(
-          height: 230.h,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: context.color.primary,
-            borderRadius: BorderRadius.circular(20.r),
-            boxShadow: [
-              BoxShadow(
-                color: context.color.primary.withValues(alpha: 0.35),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(20.r),
-            child: Stack(
-              children: [
-                Positioned(
-                  top: -50.h,
-                  right: -40.w,
-                  child: _Circle(
-                    size: 160.w,
-                    color: onCard.withValues(alpha: 0.06),
-                  ),
-                ),
-                Positioned(
-                  bottom: -70.h,
-                  left: -50.w,
-                  child: _Circle(
-                    size: 180.w,
-                    color: onCard.withValues(alpha: 0.05),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(20.r),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildHeader(context, onCard),
-                      WidgetSpace(height: 6.h),
-                      _buildAmount(context, onCard),
+        return SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.only(left: 12.w, right: 12.w, top: 20.h),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final cardWidth = math.min(constraints.maxWidth, 680.0);
+                final cardHeight = (cardWidth * 0.55).clamp(205.0, 260.0);
 
-                      Expanded(
-                        child: Padding(
-                          padding: EdgeInsets.only(top: 8.h),
-                          child: AnimatedOpacity(
-                            duration: const Duration(milliseconds: 250),
-                            opacity: _hidden ? 0.25 : 1,
-                            child: BalanceChart(values: _chartValues),
+                return Center(
+                  child: HintTarget(
+                    tour: 'onboarding',
+                    order: 3,
+                    title: 'Your wallet balance',
+                    description: 'Your balance starts at \$100 and updates after demo transactions.',
+                    child: SizedBox(
+                      width: cardWidth,
+                      height: cardHeight,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              context.color.primary,
+                              Color.lerp(context.color.primary, onCard, 0.08)!,
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(24.r),
+                          border: Border.all(
+                            color: onCard.withValues(alpha: 0.08),
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: context.color.primary.withValues(
+                                alpha: 0.28,
+                              ),
+                              blurRadius: 28,
+                              offset: const Offset(0, 12),
+                            ),
+                          ],
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(24.r),
+                          child: Stack(
+                            children: [
+                              Positioned(
+                                top: -50.h,
+                                right: -40.w,
+                                child: DecorativeCircle(
+                                  size: 160.w,
+                                  color: onCard.withValues(alpha: 0.06),
+                                ),
+                              ),
+                              Positioned(
+                                bottom: -70.h,
+                                left: -50.w,
+                                child: DecorativeCircle(
+                                  size: 180.w,
+                                  color: onCard.withValues(alpha: 0.05),
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.all(
+                                  cardWidth < 340 ? 16.r : 20.r,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    _buildHeader(
+                                      context,
+                                      onCard,
+                                      cardWidth,
+                                      isHidden,
+                                    ),
+                                    WidgetSpace(height: 4.h),
+                                    _buildAmount(context, onCard, isHidden),
+                                    Expanded(
+                                      child: Padding(
+                                        padding: EdgeInsets.only(top: 8.h),
+                                        child: ExcludeSemantics(
+                                          child: AnimatedOpacity(
+                                            duration: const Duration(
+                                              milliseconds: 250,
+                                            ),
+                                            opacity: isHidden ? 0 : 1,
+                                            child: BalanceChart(
+                                              values:
+                                                  HomeWalletCardController.chartValues(
+                                                    amount,
+                                                  ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                );
+              },
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
-  Widget _buildHeader(BuildContext context, Color onCard) {
+  Widget _buildHeader(
+    BuildContext context,
+    Color onCard,
+    double cardWidth,
+    bool isHidden,
+  ) {
     final labelStyle = context.textStyles.titleMedium?.copyWith(
       color: onCard,
       fontSize: 14.sp,
     );
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            Text("Total Balance", style: labelStyle),
-            WidgetSpace(width: 8.w),
-            InkResponse(
-              radius: 18.r,
-              onTap: () => setState(() => _hidden = !_hidden),
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
-                child: Icon(
-                  _hidden
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility_outlined,
-                  key: ValueKey(_hidden),
-                  size: 18.r,
-                  color: onCard.withValues(alpha: 0.85),
+        Expanded(
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  'Total Balance',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: labelStyle,
                 ),
               ),
-            ),
-          ],
+              SizedBox(width: 4.w),
+              IconButton(
+                tooltip: isHidden ? 'Show balance' : 'Hide balance',
+                onPressed: () =>
+                    HomeWalletCardController.toggleBalanceVisibility(context),
+                visualDensity: VisualDensity.compact,
+                constraints: BoxConstraints.tightFor(width: 36.r, height: 36.r),
+                padding: EdgeInsets.zero,
+                color: onCard.withValues(alpha: 0.85),
+                icon: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: Icon(
+                    isHidden
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                    key: ValueKey(isHidden),
+                    size: 18.r,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
+        SizedBox(width: 8.w),
         Container(
           padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+          constraints: BoxConstraints(maxWidth: cardWidth * 0.28),
           decoration: BoxDecoration(
             color: onCard.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(20.r),
           ),
-          child: Text(
-            widget.currencyCode,
-            style: labelStyle?.copyWith(
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              currencyCode,
+              maxLines: 1,
+              style: labelStyle?.copyWith(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ),
@@ -172,44 +219,61 @@ class _HomeWalletCardState extends State<HomeWalletCard> {
     );
   }
 
-  Widget _buildAmount(BuildContext context, Color onCard) {
+  Widget _buildAmount(BuildContext context, Color onCard, bool isHidden) {
     final style = context.textStyles.headlineLarge?.copyWith(
       color: onCard,
       fontWeight: FontWeight.bold,
-      letterSpacing: -0.5,
+      letterSpacing: -1,
     );
 
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 250),
-      child: _hidden
-          ? Text(
-              "${widget.currencySymbol} ••••••",
-              key: const ValueKey('hidden'),
-              style: style,
-            )
-          : TweenAnimationBuilder<double>(
-              key: const ValueKey('visible'),
-              tween: Tween(begin: 0, end: widget.amount),
-              duration: const Duration(milliseconds: 900),
-              curve: Curves.easeOutCubic,
-              builder: (_, value, __) => Text(_format(value), style: style),
-            ),
+    return Semantics(
+      label: isHidden
+          ? 'Balance hidden'
+          : 'Total balance ${HomeWalletCardController.formatCurrency(amount, currencySymbol)}',
+      child: ExcludeSemantics(
+        child: SizedBox(
+          width: double.infinity,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child: isHidden
+                ? _fitAmount(
+                    Text(
+                      '$currencySymbol ••••••',
+                      key: const ValueKey('hidden'),
+                      maxLines: 1,
+                      style: style,
+                    ),
+                  )
+                : TweenAnimationBuilder<double>(
+                    key: const ValueKey('visible'),
+                    tween: Tween(begin: 0, end: amount),
+                    duration: const Duration(milliseconds: 900),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, value, _) => _fitAmount(
+                      Text(
+                        HomeWalletCardController.formatCurrency(
+                          value,
+                          currencySymbol,
+                        ),
+                        maxLines: 1,
+                        style: style,
+                      ),
+                    ),
+                  ),
+          ),
+        ),
+      ),
     );
   }
-}
 
-class _Circle extends StatelessWidget {
-  final double size;
-  final Color color;
-
-  const _Circle({required this.size, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+  Widget _fitAmount(Widget amount) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: amount,
+      ),
     );
   }
 }
