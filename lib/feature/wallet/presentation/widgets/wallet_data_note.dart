@@ -10,7 +10,7 @@ class WalletDataNote extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 0),
       child: Text(
-        'Demo portfolio · balances update after trades.',
+        'Portfolio · balances update after trades.',
         style: context.textStyles.bodySmall?.copyWith(
           color: context.color.onSecondary,
           fontSize: 10.sp,

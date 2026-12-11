@@ -1,14 +1,18 @@
-
 import 'dart:math' as math;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BalanceChart extends StatelessWidget {
   final List<double> values;
+  final Duration duration;
+  final Color lineColor;
 
   const BalanceChart({
     super.key,
     required this.values,
+    this.duration = const Duration(milliseconds: 500),
+    this.lineColor = const Color(0xFF35552A),
   });
 
   @override
@@ -23,10 +27,7 @@ class BalanceChart extends StatelessWidget {
     final padding = math.max((maxValue - minValue) * 0.2, 1.0);
 
     final spots = values.asMap().entries.map((entry) {
-      return FlSpot(
-        entry.key.toDouble(),
-        entry.value,
-      );
+      return FlSpot(entry.key.toDouble(), entry.value);
     }).toList();
 
     return LineChart(
@@ -40,15 +41,13 @@ class BalanceChart extends StatelessWidget {
         titlesData: const FlTitlesData(show: false),
         borderData: FlBorderData(show: false),
 
-        lineTouchData: const LineTouchData(
-          enabled: false,
-        ),
+        lineTouchData: const LineTouchData(enabled: false),
 
         lineBarsData: [
           LineChartBarData(
             spots: spots,
             isCurved: true,
-            color: const Color(0xFF35552A),
+            color: lineColor,
             barWidth: 2,
             isStrokeCapRound: true,
             dotData: const FlDotData(show: false),
@@ -56,7 +55,7 @@ class BalanceChart extends StatelessWidget {
           ),
         ],
       ),
-      duration: const Duration(milliseconds: 500),
+      duration: duration,
     );
   }
 }

@@ -12,6 +12,8 @@ class WalletHoldingsSection extends StatelessWidget {
     required this.hasError,
     required this.onRetry,
     required this.onHoldingTap,
+    required this.currencyCode,
+    required this.inrPerUsd,
   });
 
   final List<WalletHoldingView> holdings;
@@ -19,6 +21,8 @@ class WalletHoldingsSection extends StatelessWidget {
   final bool hasError;
   final VoidCallback onRetry;
   final ValueChanged<WalletHoldingView> onHoldingTap;
+  final String currencyCode;
+  final double? inrPerUsd;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +51,8 @@ class WalletHoldingsSection extends StatelessWidget {
               WalletHoldingRow(
                 holding: holding,
                 onTap: () => onHoldingTap(holding),
+                currencyCode: currencyCode,
+                inrPerUsd: inrPerUsd,
               ),
         ],
       ),

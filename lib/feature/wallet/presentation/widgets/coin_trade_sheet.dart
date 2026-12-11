@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
 import 'package:gecko/core/controller/coin_trade_controller.dart';
+import 'package:gecko/core/controller/market_controller.dart';
 import 'package:gecko/core/theme/context_extension.dart';
 import 'package:gecko/core/widgets/primary_action_button.dart';
 import 'package:gecko/feature/home/presentation/models/home_market_watch_models.dart';
@@ -13,12 +14,16 @@ class CoinTradeSheet extends StatefulWidget {
     required this.isBuy,
     required this.cashBalance,
     required this.heldQuantity,
+    required this.currencyCode,
+    required this.inrPerUsd,
   });
 
   final HomeMarketWatchCoin coin;
   final bool isBuy;
   final double cashBalance;
   final double heldQuantity;
+  final String currencyCode;
+  final double? inrPerUsd;
 
   @override
   State<CoinTradeSheet> createState() => _CoinTradeSheetState();
@@ -35,6 +40,8 @@ class _CoinTradeSheetState extends State<CoinTradeSheet> {
       isBuy: widget.isBuy,
       cashBalance: widget.cashBalance,
       heldQuantity: widget.heldQuantity,
+      currencyCode: widget.currencyCode,
+      inrPerUsd: widget.inrPerUsd,
     );
   }
 
@@ -129,8 +136,9 @@ class _CoinTradeSheetState extends State<CoinTradeSheet> {
                         onChanged: (_) => _controller.amountChanged(),
                         validator: _controller.validateUsdAmount,
                         decoration: InputDecoration(
-                          prefixText: '\$ ',
-                          labelText: 'Amount in USD',
+                          prefixText:
+                              '${MarketController.currencySymbol(_controller.currencyCode)} ',
+                          labelText: 'Amount in ${_controller.currencyCode}',
                           filled: true,
                           fillColor: context.color.onSecondaryContainer,
                           border: OutlineInputBorder(

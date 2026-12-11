@@ -11,8 +11,6 @@ import 'package:gecko/feature/home/presentation/widgets/market_watch/market_watc
 import 'package:material_ui/material_ui.dart';
 
 export 'package:gecko/feature/home/presentation/models/home_market_watch_models.dart';
-export 'package:gecko/feature/home/presentation/data/home_market_watch_sample_data.dart'
-    show defaultHomeMarketWatchCategories;
 
 class HomeMarketWatchWidget extends StatelessWidget {
   final VoidCallback? onViewAll;

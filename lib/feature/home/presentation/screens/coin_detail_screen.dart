@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gecko/core/bloc/display_currency_bloc.dart';
 import 'package:gecko/core/controller/coin_detail_controller.dart';
 import 'package:gecko/core/theme/context_extension.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_bloc.dart';
@@ -11,6 +12,7 @@ import 'package:gecko/feature/home/presentation/widgets/coin_detail/coin_price_o
 import 'package:gecko/feature/home/presentation/widgets/coin_detail/coin_trade_actions.dart';
 import 'package:gecko/feature/home/presentation/widgets/coin_detail/market_statistics_section.dart';
 import 'package:gecko/feature/home/presentation/models/home_market_watch_models.dart';
+import 'package:gecko/feature/market/presentation/bloc/market_overview_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CoinDetailScreen extends StatefulWidget {
@@ -33,6 +35,15 @@ class _CoinDetailScreenState extends State<CoinDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final currencyCode = context
+        .watch<DisplayCurrencyBloc>()
+        .state
+        .currencyCode;
+    final exchangeRate = context
+        .watch<MarketOverviewBloc>()
+        .state
+        .overview
+        ?.inrPerUsd;
     return ListenableBuilder(
       listenable: _controller,
       builder: (context, _) {
@@ -65,9 +76,12 @@ class _CoinDetailScreenState extends State<CoinDetailScreen> {
                         CoinPriceOverview(
                           coin: coin,
                           selectedChange: selectedChange,
-                          priceLabel: _controller.priceLabel,
-                          formattedChangeLabel:
-                              _controller.formattedChangeLabel,
+                          priceLabel: _controller.priceLabel(
+                            currencyCode,
+                            exchangeRate,
+                          ),
+                          formattedChangeLabel: _controller
+                              .formattedChangeLabel(currencyCode, exchangeRate),
                           periodDescription: _controller.periodDescription,
                           unavailablePeriodLabel:
                               _controller.unavailablePeriodLabel,
@@ -86,16 +100,29 @@ class _CoinDetailScreenState extends State<CoinDetailScreen> {
                           onSelected: _controller.selectPeriod,
                         ),
                         SizedBox(height: 24.h),
-                        MarketStatisticsSection(coin: coin),
+                        MarketStatisticsSection(
+                          coin: coin,
+                          currencyCode: currencyCode,
+                          inrPerUsd: exchangeRate,
+                        ),
                       ],
                     ),
                   ),
                 ),
                 CoinTradeActions(
                   coin: coin,
-                  onBuy: () => _controller.showTradeSheet(context, isBuy: true),
-                  onSell: () =>
-                      _controller.showTradeSheet(context, isBuy: false),
+                  onBuy: () => _controller.showTradeSheet(
+                    context,
+                    isBuy: true,
+                    currencyCode: currencyCode,
+                    inrPerUsd: exchangeRate,
+                  ),
+                  onSell: () => _controller.showTradeSheet(
+                    context,
+                    isBuy: false,
+                    currencyCode: currencyCode,
+                    inrPerUsd: exchangeRate,
+                  ),
                 ),
               ],
             ),

@@ -2,7 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gecko/core/controller/market_watch_controller.dart';
 import 'package:gecko/core/theme/context_extension.dart';
-import 'package:gecko/core/widgets/switch_theme_btn.dart';
+import 'package:gecko/core/widgets/app_snackbar.dart';
+import 'package:gecko/core/widgets/custom_appbar.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_bloc.dart';
 import 'package:gecko/feature/explore/presentation/widgets/explore_bitcoin_feature_card.dart';
 import 'package:gecko/feature/explore/presentation/widgets/explore_starter_tip.dart';
@@ -17,28 +18,13 @@ class ExploreScreen extends StatelessWidget {
       bottom: false,
       child: CustomScrollView(
         slivers: [
+          const CustomAppbar(title: "Explore"),
           SliverPadding(
             padding: EdgeInsets.fromLTRB(22.w, 12.h, 22.w, 100.h),
             sliver: SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'Explore',
-                          style: context.textStyles.titleLarge?.copyWith(
-                            color: context.color.onPrimary,
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      const SwitchThemeBtn(),
-                    ],
-                  ),
-                  SizedBox(height: 22.h),
                   Text(
                     'Stay curious. Invest with perspective.',
                     style: context.textStyles.bodySmall?.copyWith(
@@ -99,8 +85,10 @@ class ExploreScreen extends StatelessWidget {
         .firstOrNull;
 
     if (bitcoin == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bitcoin market data is unavailable.')),
+      AppSnackBar.show(
+        context,
+        message: 'Bitcoin market data is unavailable.',
+        type: AppSnackBarType.info,
       );
       return;
     }

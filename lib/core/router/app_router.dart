@@ -6,8 +6,8 @@ import 'package:gecko/feature/home/presentation/screens/send_crypto_screen.dart'
 import 'package:gecko/feature/home/presentation/screens/swap_coin_screen.dart';
 import 'package:gecko/feature/home/presentation/screens/dashboard_init.dart';
 import 'package:gecko/feature/home/presentation/screens/market_watch_screen.dart';
+import 'package:gecko/feature/home/presentation/screens/notifications_screen.dart';
 import 'package:gecko/feature/home/presentation/models/home_market_watch_models.dart';
-import 'package:gecko/feature/home/presentation/data/home_market_watch_sample_data.dart';
 import 'package:gecko/feature/onboard/presentation/screens/on_board_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,12 +44,11 @@ class AppRouter {
         name: RouteKey.marketWatch,
         pageBuilder: (context, state) {
           final extra = state.extra;
-          final categories = extra is List<HomeMarketWatchCategory>
-              ? extra
-              : defaultHomeMarketWatchCategories;
           return customTransition(
             state: state,
-            child: MarketWatchScreen(categories: categories),
+            child: MarketWatchScreen(
+              categories: extra is List<HomeMarketWatchCategory> ? extra : null,
+            ),
           );
         },
       ),
@@ -91,6 +90,16 @@ class AppRouter {
         name: RouteKey.swapCoin,
         pageBuilder: (context, state) {
           return customTransition(state: state, child: const SwapCoinScreen());
+        },
+      ),
+      GoRoute(
+        path: '/${RouteKey.notifications}',
+        name: RouteKey.notifications,
+        pageBuilder: (context, state) {
+          return customTransition(
+            state: state,
+            child: const NotificationsScreen(),
+          );
         },
       ),
     ],

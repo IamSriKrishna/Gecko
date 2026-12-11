@@ -18,7 +18,7 @@ class DemoTransactionIntro extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'DEMO TRANSACTION',
+          'TRANSACTION',
           style: context.textStyles.labelMedium?.copyWith(
             color: context.color.secondary,
             fontSize: 10.sp,

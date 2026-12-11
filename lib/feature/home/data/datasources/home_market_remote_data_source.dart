@@ -7,19 +7,6 @@ abstract interface class HomeMarketRemoteDataSource {
 }
 
 class HomeMarketRemoteDataSourceImpl implements HomeMarketRemoteDataSource {
-  static const _coinIds = [
-    'bitcoin',
-    'ethereum',
-    'tether',
-    'binancecoin',
-    'solana',
-    'ripple',
-    'usd-coin',
-    'cardano',
-    'dogecoin',
-    'tron',
-  ];
-
   final DioClient client;
 
   const HomeMarketRemoteDataSourceImpl({required this.client});
@@ -35,8 +22,10 @@ class HomeMarketRemoteDataSourceImpl implements HomeMarketRemoteDataSource {
     final response = await client.get<Object?>(
       '/api/v3/coins/markets',
       queryParameters: {
-        'vs_currency': 'usd',
-        'ids': _coinIds.join(','),
+        'vs_currency': client.vsCurrency,
+        'order': 'market_cap_desc',
+        'per_page': client.marketPageSize,
+        'page': 1,
         'price_change_percentage': '1h,24h,7d',
         'sparkline': true,
       },
@@ -56,7 +45,10 @@ class HomeMarketRemoteDataSourceImpl implements HomeMarketRemoteDataSource {
               'A coin in the CoinGecko response is not a JSON object.',
             );
           }
-          return CoinMarketModel.fromJson(item);
+          return CoinMarketModel.fromJson(
+            item,
+            quoteCurrency: client.vsCurrency,
+          );
         })
         .toList(growable: false);
   }

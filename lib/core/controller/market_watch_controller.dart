@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gecko/core/controller/market_controller.dart';
 import 'package:gecko/core/router/route_key.dart';
 import 'package:gecko/feature/home/domain/entities/market_coin.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_bloc.dart';
@@ -29,13 +30,14 @@ class MarketWatchController {
       changePercent7d: coin.priceChangePercentage7d,
       priceChange24h: coin.priceChange24h,
       priceDecimalDigits: (coin.currentPrice ?? 0) < 1 ? 4 : 2,
+      quoteCurrency: coin.quoteCurrency.toUpperCase(),
       trend: coin.sparklinePrices,
-      marketCap: _compactCurrency(coin.marketCap),
-      volume24h: _compactCurrency(coin.totalVolume),
+      marketCap: coin.marketCap,
+      volume24h: coin.totalVolume,
       circulatingSupply: coin.circulatingSupply == null
           ? null
           : '${NumberFormat.compact().format(coin.circulatingSupply)} $symbol',
-      allTimeHigh: _currency(coin.allTimeHigh),
+      allTimeHigh: coin.allTimeHigh,
     );
   }
 
@@ -88,14 +90,17 @@ class MarketWatchController {
     );
   }
 
-  static String formatPrice(HomeMarketWatchCoin coin) {
-    if (coin.price == null) return '—';
-    return NumberFormat.currency(
-      symbol: coin.currencySymbol,
-      decimalDigits:
-          coin.priceDecimalDigits ?? (coin.price!.abs() >= 1 ? 2 : 4),
-    ).format(coin.price);
-  }
+  static String formatPrice(
+    HomeMarketWatchCoin coin, {
+    required String currencyCode,
+    required double? inrPerUsd,
+  }) => MarketController.assetPrice(
+    coin.price,
+    currencyCode: currencyCode,
+    sourceCurrency: coin.quoteCurrency,
+    inrPerUsd: inrPerUsd,
+    decimalDigits: coin.priceDecimalDigits,
+  );
 
   static String formatPercent(double? changePercent) {
     if (changePercent == null) return '—';
@@ -159,20 +164,4 @@ class MarketWatchController {
     'tron' => const Color(0xFFEB0029),
     _ => const Color(0xFF546E7A),
   };
-
-  static String? _compactCurrency(double? value) {
-    if (value == null) return null;
-    return NumberFormat.compactCurrency(
-      symbol: '\$',
-      decimalDigits: 2,
-    ).format(value);
-  }
-
-  static String? _currency(double? value) {
-    if (value == null) return null;
-    return NumberFormat.currency(
-      symbol: '\$',
-      decimalDigits: value < 1 ? 4 : 2,
-    ).format(value);
-  }
 }

@@ -10,20 +10,33 @@ class OnBoardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(20.r),
-          child: Column(
-            children: [
-              OnBoardHeading(),
-              OnBoardCard(),
-              OnBoardContent(),
-              OnBoardButton(),
-            ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Scaffold(
+          body: SafeArea(
+            child: SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Padding(
+                  padding: EdgeInsets.all(20.r),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      OnBoardHeading(),
+                      SizedBox(height: constraints.maxHeight * 0.02),
+                      OnBoardCard(),
+                      SizedBox(height: 16.h),
+                      OnBoardContent(),
+                      SizedBox(height: 24.h),
+                      OnBoardButton(),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

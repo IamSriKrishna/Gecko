@@ -53,7 +53,7 @@ class SendCryptoBottomBar extends StatelessWidget {
                   ),
                   SizedBox(width: 5.w),
                   Text(
-                    'Demo transfer · no real funds will move',
+                    'Transfer · no real funds will move',
                     style: context.textStyles.bodySmall?.copyWith(
                       color: context.color.onSecondary,
                       fontSize: 10.sp,

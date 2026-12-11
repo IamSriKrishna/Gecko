@@ -8,17 +8,81 @@ import 'package:gecko/feature/market/presentation/widgets/market_defi_summary.da
 import 'package:gecko/feature/market/presentation/widgets/market_error_message.dart';
 import 'package:gecko/feature/market/presentation/widgets/market_loading_message.dart';
 import 'package:gecko/feature/market/presentation/widgets/market_metric_card.dart';
+import 'package:gecko/feature/market/presentation/widgets/market_overview_skeleton.dart';
 import 'package:gecko/feature/market/presentation/widgets/market_sentiment_banner.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MarketOverviewSection extends StatelessWidget {
-  const MarketOverviewSection({super.key});
+  const MarketOverviewSection({
+    super.key,
+    required this.currencyCode,
+    required this.onCurrencyChanged,
+  });
+
+  final String currencyCode;
+  final ValueChanged<String?> onCurrencyChanged;
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<MarketOverviewBloc, MarketOverviewState>(
       builder: (context, state) {
         final overview = state.overview;
+        final exchangeRate = overview?.inrPerUsd;
+        final currencyHeader = Row(
+          children: [
+            Expanded(
+              child: Text(
+                'Market overview',
+                style: context.textStyles.titleLarge?.copyWith(
+                  color: context.color.onPrimary,
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.w),
+              decoration: BoxDecoration(
+                color: context.color.onSecondaryContainer,
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  elevation: context.theme.brightness == Brightness.dark
+                      ? 0
+                      : 8,
+                  value: currencyCode,
+                  borderRadius: BorderRadius.circular(12.r),
+                  dropdownColor: context.color.onSecondaryContainer,
+                  style: context.textStyles.labelLarge?.copyWith(
+                    color: context.color.onPrimary,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  items: const [
+                    DropdownMenuItem(value: 'USD', child: Text('USD  \$')),
+                    DropdownMenuItem(value: 'INR', child: Text('INR  ₹')),
+                  ],
+                  onChanged: onCurrencyChanged,
+                ),
+              ),
+            ),
+          ],
+        );
+
+        if (overview == null &&
+            (state.status == MarketOverviewStatus.initial ||
+                state.status == MarketOverviewStatus.loading)) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              currencyHeader,
+              SizedBox(height: 12.h),
+              const MarketOverviewSkeleton(),
+            ],
+          );
+        }
+
         final sentimentColor = overview == null
             ? context.color.tertiary
             : MarketController.sentimentColor(context, overview.fearGreedValue);
@@ -26,6 +90,8 @@ class MarketOverviewSection extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            currencyHeader,
+            SizedBox(height: 12.h),
             Row(
               children: [
                 Expanded(
@@ -33,7 +99,11 @@ class MarketOverviewSection extends StatelessWidget {
                     label: 'Market cap',
                     value: overview == null
                         ? '—'
-                        : MarketController.compactUsd(overview.marketCapUsd),
+                        : MarketController.compactCurrency(
+                            overview.marketCapUsd,
+                            currencyCode: currencyCode,
+                            inrPerUsd: exchangeRate,
+                          ),
                     change: overview == null
                         ? '—'
                         : MarketController.percent(
@@ -48,7 +118,11 @@ class MarketOverviewSection extends StatelessWidget {
                     label: '24h volume',
                     value: overview == null
                         ? '—'
-                        : MarketController.compactUsd(overview.volume24hUsd),
+                        : MarketController.compactCurrency(
+                            overview.volume24hUsd,
+                            currencyCode: currencyCode,
+                            inrPerUsd: exchangeRate,
+                          ),
                     change: overview == null
                         ? '—'
                         : MarketController.percent(
@@ -79,10 +153,16 @@ class MarketOverviewSection extends StatelessWidget {
             if (overview != null) ...[
               SizedBox(height: 12.h),
               MarketDefiSummary(
-                marketCap: MarketController.compactUsd(
+                marketCap: MarketController.compactCurrency(
                   overview.defiMarketCapUsd,
+                  currencyCode: currencyCode,
+                  inrPerUsd: exchangeRate,
                 ),
-                volume: MarketController.compactUsd(overview.defiVolume24hUsd),
+                volume: MarketController.compactCurrency(
+                  overview.defiVolume24hUsd,
+                  currencyCode: currencyCode,
+                  inrPerUsd: exchangeRate,
+                ),
                 dominance: MarketController.percent(
                   overview.defiDominancePercent,
                 ),

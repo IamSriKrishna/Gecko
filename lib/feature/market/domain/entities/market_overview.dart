@@ -13,6 +13,7 @@ class MarketOverview extends Equatable {
     required this.defiDominancePercent,
     required this.topDefiCoinName,
     required this.topDefiCoinDominancePercent,
+    required this.inrPerUsd,
   });
 
   final double marketCapUsd;
@@ -26,6 +27,7 @@ class MarketOverview extends Equatable {
   final double defiDominancePercent;
   final String topDefiCoinName;
   final double topDefiCoinDominancePercent;
+  final double inrPerUsd;
 
   @override
   List<Object?> get props => [
@@ -40,5 +42,6 @@ class MarketOverview extends Equatable {
     defiDominancePercent,
     topDefiCoinName,
     topDefiCoinDominancePercent,
+    inrPerUsd,
   ];
 }

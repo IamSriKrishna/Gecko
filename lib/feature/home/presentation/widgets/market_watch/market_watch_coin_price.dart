@@ -1,6 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gecko/core/bloc/display_currency_bloc.dart';
 import 'package:gecko/core/controller/market_watch_controller.dart';
 import 'package:gecko/core/theme/context_extension.dart';
+import 'package:gecko/feature/market/presentation/bloc/market_overview_bloc.dart';
 import 'package:gecko/feature/home/presentation/models/home_market_watch_models.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,7 +19,20 @@ class MarketWatchCoinPrice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final price = MarketWatchController.formatPrice(coin);
+    final currencyCode = context
+        .watch<DisplayCurrencyBloc>()
+        .state
+        .currencyCode;
+    final exchangeRate = context
+        .watch<MarketOverviewBloc>()
+        .state
+        .overview
+        ?.inrPerUsd;
+    final price = MarketWatchController.formatPrice(
+      coin,
+      currencyCode: currencyCode,
+      inrPerUsd: exchangeRate,
+    );
 
     return SizedBox(
       width: 78.w,

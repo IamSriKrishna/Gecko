@@ -6,8 +6,15 @@ import 'package:material_ui/material_ui.dart';
 
 class MarketStatisticsSection extends StatelessWidget {
   final HomeMarketWatchCoin coin;
+  final String currencyCode;
+  final double? inrPerUsd;
 
-  const MarketStatisticsSection({super.key, required this.coin});
+  const MarketStatisticsSection({
+    super.key,
+    required this.coin,
+    required this.currencyCode,
+    required this.inrPerUsd,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +40,11 @@ class MarketStatisticsSection extends StatelessWidget {
           ],
         ),
         SizedBox(height: 12.h),
-        MarketStatisticsCard(coin: coin),
+        MarketStatisticsCard(
+          coin: coin,
+          currencyCode: currencyCode,
+          inrPerUsd: inrPerUsd,
+        ),
       ],
     );
   }

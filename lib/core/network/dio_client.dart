@@ -4,8 +4,15 @@ import 'package:flutter/foundation.dart';
 class DioClient {
   final Dio _dio;
   final bool hasApiKey;
+  final String vsCurrency;
+  final int marketPageSize;
 
-  DioClient({required String baseUrl, required String apiKey})
+  DioClient({
+    required String baseUrl,
+    required String apiKey,
+    required this.vsCurrency,
+    required this.marketPageSize,
+  })
     : hasApiKey = apiKey.isNotEmpty,
       _dio = Dio(
         BaseOptions(

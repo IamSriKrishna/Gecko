@@ -1,6 +1,7 @@
 import 'package:gecko/core/router/route_key.dart';
 import 'package:gecko/core/theme/context_extension.dart';
 import 'package:gecko/core/controller/market_watch_controller.dart';
+import 'package:gecko/core/controller/market_controller.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gecko/feature/home/domain/entities/market_coin.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_bloc.dart';
@@ -49,8 +50,18 @@ class WalletController {
     return '$formatted ${symbol.toUpperCase()}';
   }
 
-  static String formatUsd(double amount) =>
-      NumberFormat.currency(symbol: '\$', decimalDigits: 2).format(amount);
+  static String formatCurrency(
+    double amount, {
+    required String currencyCode,
+    required String sourceCurrency,
+    required double? inrPerUsd,
+  }) => MarketController.assetPrice(
+    amount,
+    currencyCode: currencyCode,
+    sourceCurrency: sourceCurrency,
+    inrPerUsd: inrPerUsd,
+    decimalDigits: 2,
+  );
 
   static String formatChange(double? change) {
     if (change == null) return '—';

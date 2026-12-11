@@ -1,11 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gecko/core/controller/market_controller.dart';
 import 'package:gecko/core/theme/context_extension.dart';
+import 'package:gecko/core/widgets/app_snackbar.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_bloc.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_bloc.dart';
 import 'package:gecko/feature/home/presentation/bloc/market_watch_event.dart';
 import 'package:gecko/feature/home/presentation/models/home_market_watch_models.dart';
 import 'package:gecko/feature/wallet/presentation/widgets/coin_trade_sheet.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CoinDetailController extends ChangeNotifier {
@@ -45,23 +46,26 @@ class CoinDetailController extends ChangeNotifier {
     _ => const <String>[],
   };
 
-  String get priceLabel {
-    if (coin.price == null) return '—';
-    return NumberFormat.currency(
-      symbol: coin.currencySymbol,
-      decimalDigits:
-          coin.priceDecimalDigits ?? (coin.price!.abs() >= 1 ? 2 : 4),
-    ).format(coin.price);
-  }
+  String priceLabel(String currencyCode, double? inrPerUsd) =>
+      MarketController.assetPrice(
+        coin.price,
+        currencyCode: currencyCode,
+        sourceCurrency: coin.quoteCurrency,
+        inrPerUsd: inrPerUsd,
+        decimalDigits: coin.priceDecimalDigits,
+      );
 
-  String? get formattedChangeLabel {
+  String? formattedChangeLabel(String currencyCode, double? inrPerUsd) {
     final change = selectedChange;
     if (change == null) return null;
     final formattedValue = _selectedPeriod == 1 && coin.priceChange24h != null
-        ? NumberFormat.currency(
-            symbol: coin.currencySymbol,
+        ? MarketController.assetPrice(
+            coin.priceChange24h!.abs(),
+            currencyCode: currencyCode,
+            sourceCurrency: coin.quoteCurrency,
+            inrPerUsd: inrPerUsd,
             decimalDigits: 2,
-          ).format(coin.priceChange24h!.abs())
+          )
         : null;
     final percentage = '${change >= 0 ? '+' : ''}${change.toStringAsFixed(2)}%';
     return '${formattedValue == null ? '' : '$formattedValue '}$percentage';
@@ -100,6 +104,8 @@ class CoinDetailController extends ChangeNotifier {
   Future<void> showTradeSheet(
     BuildContext context, {
     required bool isBuy,
+    required String currencyCode,
+    required double? inrPerUsd,
   }) async {
     final dashboardState = context.read<DashboardBloc>().state;
     final completed = await showModalBottomSheet<bool>(
@@ -111,16 +117,17 @@ class CoinDetailController extends ChangeNotifier {
         isBuy: isBuy,
         cashBalance: dashboardState.balance,
         heldQuantity: dashboardState.holdings[coin.id] ?? 0,
+        currencyCode: currencyCode,
+        inrPerUsd: inrPerUsd,
       ),
     );
 
     if (completed == true && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
+      AppSnackBar.show(
+        context,
+        message:
             '${isBuy ? 'Bought' : 'Sold'} ${coin.symbol.toUpperCase()} successfully.',
-          ),
-        ),
+        type: AppSnackBarType.success,
       );
     }
   }

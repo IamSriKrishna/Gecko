@@ -10,10 +10,14 @@ class WalletHoldingRow extends StatelessWidget {
     super.key,
     required this.holding,
     required this.onTap,
+    required this.currencyCode,
+    required this.inrPerUsd,
   });
 
   final WalletHoldingView holding;
   final VoidCallback onTap;
+  final String currencyCode;
+  final double? inrPerUsd;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +74,12 @@ class WalletHoldingRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  WalletController.formatUsd(holding.marketValue),
+                  WalletController.formatCurrency(
+                    holding.marketValue,
+                    currencyCode: currencyCode,
+                    sourceCurrency: coin.quoteCurrency.toUpperCase(),
+                    inrPerUsd: inrPerUsd,
+                  ),
                   style: context.textStyles.titleSmall?.copyWith(
                     color: context.color.onPrimary,
                     fontSize: 12.sp,

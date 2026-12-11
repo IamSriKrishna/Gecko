@@ -1,4 +1,5 @@
 import 'package:gecko/core/controller/swap_coin_controller.dart';
+import 'package:gecko/core/widgets/app_snackbar.dart';
 import 'package:gecko/core/widgets/flow_app_bar.dart';
 import 'package:gecko/core/widgets/switch_theme_btn.dart';
 import 'package:gecko/feature/home/presentation/widgets/swap_coin/swap_coin_bottom_bar.dart';
@@ -24,8 +25,10 @@ class _SwapCoinScreenState extends State<SwapCoinScreen> {
   Future<void> _submitSwap() async {
     final success = await _controller.submit(context);
     if (!mounted || !success) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Swap completed successfully.')),
+    AppSnackBar.show(
+      context,
+      message: 'Swap completed successfully.',
+      type: AppSnackBarType.success,
     );
   }
 

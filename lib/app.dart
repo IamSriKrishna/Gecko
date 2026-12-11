@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gecko/core/bloc/display_currency_bloc.dart';
+import 'package:gecko/core/bloc/display_currency_event.dart';
 import 'package:gecko/core/bloc/theme_bloc.dart';
 import 'package:gecko/core/bloc/theme_state.dart';
 import 'package:gecko/core/di/injection_container.dart';
@@ -31,6 +33,11 @@ class MyApp extends StatelessWidget {
             return MultiBlocProvider(
               providers: [
                 BlocProvider(create: (_) => sl<DashboardBloc>()),
+                BlocProvider(
+                  create: (_) =>
+                      sl<DisplayCurrencyBloc>()
+                        ..add(const LoadDisplayCurrency()),
+                ),
                 BlocProvider(
                   create: (_) =>
                       sl<MarketWatchBloc>()..add(const LoadMarketWatchCoins()),

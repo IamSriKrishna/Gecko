@@ -4,6 +4,7 @@ class MarketCoin extends Equatable {
   final String id;
   final String symbol;
   final String name;
+  final String quoteCurrency;
   final String? imageUrl;
   final double? currentPrice;
   final double? marketCap;
@@ -24,6 +25,7 @@ class MarketCoin extends Equatable {
     required this.symbol,
     required this.name,
     required this.sparklinePrices,
+    this.quoteCurrency = 'USD',
     this.imageUrl,
     this.currentPrice,
     this.marketCap,
@@ -44,6 +46,7 @@ class MarketCoin extends Equatable {
     id,
     symbol,
     name,
+    quoteCurrency,
     imageUrl,
     currentPrice,
     marketCap,

@@ -42,7 +42,7 @@ class AddMoneyPaymentMethod extends StatelessWidget {
                 ),
                 SizedBox(height: 3.h),
                 Text(
-                  'Demo Visa  ••••  4242',
+                  'Visa  ••••  4242',
                   style: context.textStyles.titleSmall?.copyWith(
                     color: context.color.onPrimary,
                     fontSize: 13.sp,

@@ -26,7 +26,7 @@ class DemoRecipientCard extends StatelessWidget {
           ),
           SizedBox(height: 8.h),
           Text(
-            'Demo wallet',
+            'Transaction wallet',
             style: context.textStyles.titleMedium?.copyWith(
               color: context.color.onPrimary,
               fontSize: 15.sp,

@@ -95,11 +95,13 @@ class WalletDataSource {
         updatedBalance = balance - usdAmount;
         holdings[coinId] = currentQuantity + coinQuantity;
       } else {
-        if (coinQuantity > currentQuantity) {
+        if (coinQuantity > currentQuantity + 1e-12) {
           throw StateError('Insufficient coin balance to sell this amount.');
         }
-        updatedBalance = balance + usdAmount;
-        final remainingQuantity = currentQuantity - coinQuantity;
+        final executedQuantity = coinQuantity.clamp(0, currentQuantity);
+        final executedUsdAmount = executedQuantity * coinPrice;
+        updatedBalance = balance + executedUsdAmount;
+        final remainingQuantity = currentQuantity - executedQuantity;
         if (remainingQuantity <= 0.000000000001) {
           holdings.remove(coinId);
         } else {
