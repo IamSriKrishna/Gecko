@@ -184,6 +184,7 @@ class _HomeMarketWatchWidgetState extends State<HomeMarketWatchWidget> {
         ),
         SizedBox(width: 8.w),
         PopupMenuButton<_MarketWatchSort>(
+          elevation: context.theme.brightness == Brightness.dark ? 0 : 8,
           tooltip: 'Sort coins',
           initialValue: _sort,
           onSelected: (sort) => setState(() => _sort = sort),
