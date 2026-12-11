@@ -9,6 +9,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
     on<LoadWalletBalance>(_onLoadWalletBalance);
     on<AdjustWalletBalance>(_onAdjustWalletBalance);
     on<ToggleBalanceVisibility>(_onToggleBalanceVisibility);
+    on<TradeCoin>(_onTradeCoin);
+    on<SwapCoins>(_onSwapCoins);
     add(const LoadWalletBalance());
   }
 
@@ -32,8 +34,10 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
     LoadWalletBalance event,
     Emitter<DashboardState> emit,
   ) async {
-    final balance = await _walletDataSource.getBalance();
-    emit(state.copyWith(balance: balance));
+    final portfolio = await _walletDataSource.getPortfolio();
+    emit(
+      state.copyWith(balance: portfolio.balance, holdings: portfolio.holdings),
+    );
   }
 
   Future<void> _onAdjustWalletBalance(
@@ -51,6 +55,75 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       emit(
         state.copyWith(
           balance: balance,
+          walletUpdateStatus: WalletUpdateStatus.success,
+        ),
+      );
+    } on Object catch (error) {
+      emit(
+        state.copyWith(
+          walletUpdateStatus: WalletUpdateStatus.failure,
+          walletUpdateError: error.toString(),
+        ),
+      );
+    }
+  }
+
+  Future<void> _onTradeCoin(
+    TradeCoin event,
+    Emitter<DashboardState> emit,
+  ) async {
+    emit(
+      state.copyWith(
+        walletUpdateStatus: WalletUpdateStatus.saving,
+        clearWalletUpdateError: true,
+      ),
+    );
+    try {
+      final portfolio = await _walletDataSource.tradeCoin(
+        coinId: event.coinId,
+        usdAmount: event.usdAmount,
+        coinPrice: event.coinPrice,
+        isBuy: event.isBuy,
+      );
+      emit(
+        state.copyWith(
+          balance: portfolio.balance,
+          holdings: portfolio.holdings,
+          walletUpdateStatus: WalletUpdateStatus.success,
+        ),
+      );
+    } on Object catch (error) {
+      emit(
+        state.copyWith(
+          walletUpdateStatus: WalletUpdateStatus.failure,
+          walletUpdateError: error.toString(),
+        ),
+      );
+    }
+  }
+
+  Future<void> _onSwapCoins(
+    SwapCoins event,
+    Emitter<DashboardState> emit,
+  ) async {
+    emit(
+      state.copyWith(
+        walletUpdateStatus: WalletUpdateStatus.saving,
+        clearWalletUpdateError: true,
+      ),
+    );
+    try {
+      final portfolio = await _walletDataSource.swapCoins(
+        sourceCoinId: event.sourceCoinId,
+        destinationCoinId: event.destinationCoinId,
+        sourceQuantity: event.sourceQuantity,
+        sourceCoinPrice: event.sourceCoinPrice,
+        destinationCoinPrice: event.destinationCoinPrice,
+      );
+      emit(
+        state.copyWith(
+          balance: portfolio.balance,
+          holdings: portfolio.holdings,
           walletUpdateStatus: WalletUpdateStatus.success,
         ),
       );

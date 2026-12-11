@@ -8,4 +8,5 @@ class RouteKey {
   static const addMoney = "add-money";
   static const sendCrypto = "send-crypto";
   static const swapCoin = "swap-coin";
+  static const notifications = "notifications";
 }

@@ -85,7 +85,7 @@ class _DepositConfirmationContent extends StatelessWidget {
           ),
           SizedBox(height: 6.h),
           Text(
-            'Demo complete. No real funds moved.',
+            'Transaction complete. No real funds moved.',
             textAlign: TextAlign.center,
             style: context.textStyles.bodySmall?.copyWith(
               color: context.color.onSecondary,
@@ -104,7 +104,7 @@ class _DepositConfirmationContent extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _ConfirmationRow(label: 'Demo amount', value: amountLabel),
+                _ConfirmationRow(label: 'amount', value: amountLabel),
                 SizedBox(height: 10.h),
                 const _ConfirmationRow(
                   label: 'Destination',

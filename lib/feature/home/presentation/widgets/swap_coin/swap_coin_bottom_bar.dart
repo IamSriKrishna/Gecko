@@ -4,9 +4,18 @@ import 'package:gecko/core/widgets/primary_action_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SwapCoinBottomBar extends StatelessWidget {
-  const SwapCoinBottomBar({super.key, required this.onSimulate});
+  const SwapCoinBottomBar({
+    super.key,
+    required this.actionLabel,
+    required this.isEnabled,
+    required this.isSubmitting,
+    required this.onSwap,
+  });
 
-  final VoidCallback onSimulate;
+  final String actionLabel;
+  final bool isEnabled;
+  final bool isSubmitting;
+  final VoidCallback onSwap;
 
   @override
   Widget build(BuildContext context) {
@@ -20,12 +29,12 @@ class SwapCoinBottomBar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               PrimaryActionButton(
-                label: 'Simulate swap',
-                onPressed: onSimulate,
+                label: isSubmitting ? 'Swapping...' : actionLabel,
+                onPressed: isEnabled && !isSubmitting ? onSwap : null,
               ),
               SizedBox(height: 10.h),
               Text(
-                'Demo only · updates your displayed balance',
+                'Cash balance is unchanged. Coin quantities update at current prices.',
                 textAlign: TextAlign.center,
                 style: context.textStyles.bodySmall?.copyWith(
                   color: context.color.onSecondary,

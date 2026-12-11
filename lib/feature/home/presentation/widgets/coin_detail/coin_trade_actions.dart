@@ -1,16 +1,19 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gecko/core/theme/app_color.dart';
 import 'package:gecko/core/theme/context_extension.dart';
 import 'package:gecko/feature/home/presentation/models/home_market_watch_models.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CoinTradeActions extends StatelessWidget {
   final HomeMarketWatchCoin coin;
-  final VoidCallback onTrade;
+  final VoidCallback onBuy;
+  final VoidCallback onSell;
 
   const CoinTradeActions({
     super.key,
     required this.coin,
-    required this.onTrade,
+    required this.onBuy,
+    required this.onSell,
   });
 
   @override
@@ -26,6 +29,7 @@ class CoinTradeActions extends StatelessWidget {
                   context,
                   label: 'Sell ${coin.symbol}',
                   isPrimary: false,
+                  onPressed: onSell,
                 ),
               ),
               SizedBox(width: 12.w),
@@ -34,6 +38,7 @@ class CoinTradeActions extends StatelessWidget {
                   context,
                   label: 'Buy ${coin.symbol}',
                   isPrimary: true,
+                  onPressed: onBuy,
                 ),
               ),
             ],
@@ -55,16 +60,19 @@ class CoinTradeActions extends StatelessWidget {
     BuildContext context, {
     required String label,
     required bool isPrimary,
+    required VoidCallback onPressed,
   }) {
     return SizedBox(
       height: 50.h,
       child: ElevatedButton(
-        onPressed: onTrade,
+        onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: isPrimary
               ? context.color.primary
               : context.color.onSecondaryContainer,
-          foregroundColor: context.color.onPrimary,
+          foregroundColor: isPrimary
+              ? AppColor.darkBackground
+              : context.color.onPrimary,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16.r),

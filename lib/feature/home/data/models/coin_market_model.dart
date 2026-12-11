@@ -6,6 +6,7 @@ class CoinMarketModel extends MarketCoin {
     required super.symbol,
     required super.name,
     required super.sparklinePrices,
+    super.quoteCurrency,
     super.imageUrl,
     super.currentPrice,
     super.marketCap,
@@ -21,7 +22,10 @@ class CoinMarketModel extends MarketCoin {
     super.allTimeHigh,
   });
 
-  factory CoinMarketModel.fromJson(Map<String, dynamic> json) {
+  factory CoinMarketModel.fromJson(
+    Map<String, dynamic> json, {
+    required String quoteCurrency,
+  }) {
     final sparkline = json['sparkline_in_7d'];
     List<double> sparklinePrices = const [];
 
@@ -53,6 +57,7 @@ class CoinMarketModel extends MarketCoin {
       id: _requiredString(json, 'id'),
       symbol: _requiredString(json, 'symbol'),
       name: _requiredString(json, 'name'),
+      quoteCurrency: quoteCurrency.toUpperCase(),
       imageUrl: _optionalString(json, 'image'),
       currentPrice: _optionalNumber(json, 'current_price'),
       marketCap: _optionalNumber(json, 'market_cap'),

@@ -11,13 +11,28 @@ import 'package:gecko/feature/home/presentation/widgets/market_watch/market_watc
 import 'package:material_ui/material_ui.dart';
 
 export 'package:gecko/feature/home/presentation/models/home_market_watch_models.dart';
-export 'package:gecko/feature/home/presentation/data/home_market_watch_sample_data.dart'
-    show defaultHomeMarketWatchCategories;
 
-class HomeMarketWatchWidget extends StatelessWidget {
+class HomeMarketWatchWidget extends StatefulWidget {
   final VoidCallback? onViewAll;
 
   const HomeMarketWatchWidget({super.key, this.onViewAll});
+
+  @override
+  State<HomeMarketWatchWidget> createState() => _HomeMarketWatchWidgetState();
+}
+
+enum _MarketWatchSort { defaultOrder, name, price, change }
+
+class _HomeMarketWatchWidgetState extends State<HomeMarketWatchWidget> {
+  final _searchController = TextEditingController();
+  String _searchQuery = '';
+  _MarketWatchSort _sort = _MarketWatchSort.defaultOrder;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +54,8 @@ class HomeMarketWatchWidget extends StatelessWidget {
                 _buildHeader(context, categories, state),
                 SizedBox(height: 8.h),
                 _buildCategoryTabs(context, categories, selectedIndex),
+                SizedBox(height: 12.h),
+                _buildSearchAndSort(context),
                 SizedBox(height: 8.h),
                 _buildSelectedContent(context, state, selectedCategory),
               ],
@@ -61,17 +78,162 @@ class HomeMarketWatchWidget extends StatelessWidget {
         context,
         state.errorMessage ?? 'Unable to load market data. Please retry.',
       ),
-      MarketWatchStatus.success =>
-        category.coins.isEmpty
-            ? _buildEmptyState(context, category.title)
-            : _buildCoinList(
-                context,
-                HomeMarketWatchCategory(
-                  title: category.title,
-                  coins: category.coins.take(10).toList(),
+      MarketWatchStatus.success => _buildSearchResults(context, category),
+    };
+  }
+
+  Widget _buildSearchResults(
+    BuildContext context,
+    HomeMarketWatchCategory category,
+  ) {
+    final query = _searchQuery.trim().toLowerCase();
+    final coins = category.coins
+        .where(
+          (coin) =>
+              query.isEmpty ||
+              coin.name.toLowerCase().contains(query) ||
+              coin.symbol.toLowerCase().contains(query),
+        )
+        .toList();
+
+    switch (_sort) {
+      case _MarketWatchSort.defaultOrder:
+        break;
+      case _MarketWatchSort.name:
+        coins.sort((first, second) => first.name.compareTo(second.name));
+      case _MarketWatchSort.price:
+        coins.sort(
+          (first, second) => (second.price ?? double.negativeInfinity)
+              .compareTo(first.price ?? double.negativeInfinity),
+        );
+      case _MarketWatchSort.change:
+        coins.sort(
+          (first, second) => (second.changePercent ?? double.negativeInfinity)
+              .compareTo(first.changePercent ?? double.negativeInfinity),
+        );
+    }
+
+    if (coins.isEmpty) {
+      return _searchQuery.trim().isNotEmpty
+          ? _buildNoSearchResults(context)
+          : _buildEmptyState(context, category.title);
+    }
+
+    return _buildCoinList(
+      context,
+      HomeMarketWatchCategory(
+        title: category.title,
+        coins: coins.take(10).toList(),
+      ),
+    );
+  }
+
+  Widget _buildSearchAndSort(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: _searchController,
+            onChanged: (value) => setState(() => _searchQuery = value),
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: context.color.onPrimary,
+              fontSize: 13.sp,
+            ),
+            decoration: InputDecoration(
+              hintText: 'Search coins',
+              hintStyle: context.textStyles.bodyMedium?.copyWith(
+                color: context.color.onSecondary,
+                fontSize: 13.sp,
+              ),
+              prefixIcon: Icon(
+                Icons.search,
+                color: context.color.onSecondary,
+                size: 19.r,
+              ),
+              suffixIcon: _searchQuery.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: 'Clear search',
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _searchQuery = '');
+                      },
+                      icon: Icon(Icons.close, size: 17.r),
+                    ),
+              filled: true,
+              fillColor: context.color.onSecondaryContainer.withValues(
+                alpha: 0.35,
+              ),
+              contentPadding: EdgeInsets.symmetric(vertical: 10.h),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10.r),
+                borderSide: BorderSide.none,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10.r),
+                borderSide: BorderSide(
+                  color: context.color.onSecondaryContainer,
                 ),
               ),
-    };
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10.r),
+                borderSide: BorderSide(color: context.color.tertiary),
+              ),
+            ),
+          ),
+        ),
+        SizedBox(width: 8.w),
+        PopupMenuButton<_MarketWatchSort>(
+          elevation: context.theme.brightness == Brightness.dark ? 0 : 8,
+          tooltip: 'Sort coins',
+          initialValue: _sort,
+          onSelected: (sort) => setState(() => _sort = sort),
+          itemBuilder: (context) => const [
+            PopupMenuItem(
+              value: _MarketWatchSort.defaultOrder,
+              child: Text('Default order'),
+            ),
+            PopupMenuItem(
+              value: _MarketWatchSort.name,
+              child: Text('Name A to Z'),
+            ),
+            PopupMenuItem(
+              value: _MarketWatchSort.price,
+              child: Text('Price: high to low'),
+            ),
+            PopupMenuItem(
+              value: _MarketWatchSort.change,
+              child: Text('24h change: high to low'),
+            ),
+          ],
+          child: Container(
+            width: 44.r,
+            height: 44.r,
+            decoration: BoxDecoration(
+              color: context.color.onSecondaryContainer.withValues(alpha: 0.35),
+              borderRadius: BorderRadius.circular(10.r),
+              border: Border.all(color: context.color.onSecondaryContainer),
+            ),
+            child: Icon(Icons.sort, color: context.color.onPrimary, size: 20.r),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNoSearchResults(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 24.h),
+      child: Center(
+        child: Text(
+          'No coins match your search.',
+          style: context.textStyles.bodyMedium?.copyWith(
+            color: context.color.onSecondary,
+            fontSize: 13.sp,
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildHeader(
@@ -93,7 +255,7 @@ class HomeMarketWatchWidget extends StatelessWidget {
         if (categories.isNotEmpty)
           InkWell(
             onTap:
-                onViewAll ??
+                widget.onViewAll ??
                 () => MarketWatchController.openAllCoins(context, state),
             borderRadius: BorderRadius.circular(8.r),
             child: Padding(

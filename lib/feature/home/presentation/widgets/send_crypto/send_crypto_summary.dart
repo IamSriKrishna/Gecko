@@ -46,7 +46,7 @@ class SendCryptoSummary extends StatelessWidget {
         const TransactionSummaryRow(label: 'Network fee', value: '\$0.00'),
         SizedBox(height: 11.h),
         TransactionSummaryRow(
-          label: 'Balance after demo',
+          label: 'Balance after transaction',
           value: SendCryptoController.formatCurrency(balanceAfter),
         ),
       ],

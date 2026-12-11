@@ -20,7 +20,79 @@ Future<void> bootstrap() async {
   final apiKey = compileTimeApiKey.isNotEmpty
       ? compileTimeApiKey
       : dotenv.env['COINGECKO_DEMO_API_KEY'] ?? '';
-  await initDependencies(apiKey: apiKey, preferences: preferences);
+  const compileTimeApiBaseUrl = String.fromEnvironment('COINGECKO_BASE_URL');
+  final apiBaseUrl = _environmentValue(
+    compileTimeValue: compileTimeApiBaseUrl,
+    environmentValue: dotenv.env['COINGECKO_BASE_URL'],
+    defaultValue: 'https://api.coingecko.com',
+    name: 'COINGECKO_BASE_URL',
+  );
+  const compileTimeMarketCurrency = String.fromEnvironment(
+    'COINGECKO_MARKET_CURRENCY',
+  );
+  final marketCurrency = _environmentValue(
+    compileTimeValue: compileTimeMarketCurrency,
+    environmentValue: dotenv.env['COINGECKO_MARKET_CURRENCY'],
+    defaultValue: 'usd',
+    name: 'COINGECKO_MARKET_CURRENCY',
+  ).toLowerCase();
+  const compileTimeMarketPageSize = String.fromEnvironment(
+    'COINGECKO_MARKET_PAGE_SIZE',
+  );
+  final marketPageSize = _positiveIntegerEnvironmentValue(
+    compileTimeValue: compileTimeMarketPageSize,
+    environmentValue: dotenv.env['COINGECKO_MARKET_PAGE_SIZE'],
+    defaultValue: 50,
+    name: 'COINGECKO_MARKET_PAGE_SIZE',
+  );
+
+  await initDependencies(
+    apiKey: apiKey,
+    apiBaseUrl: apiBaseUrl,
+    marketCurrency: marketCurrency,
+    marketPageSize: marketPageSize,
+    preferences: preferences,
+  );
 
   runApp(BlocProvider.value(value: themeCubit, child: const MyApp()));
+}
+
+String _environmentValue({
+  required String compileTimeValue,
+  required String? environmentValue,
+  required String defaultValue,
+  required String name,
+}) {
+  final value = compileTimeValue.isNotEmpty
+      ? compileTimeValue
+      : environmentValue?.trim().isNotEmpty == true
+      ? environmentValue!.trim()
+      : defaultValue;
+  if (value.isEmpty) {
+    throw FormatException('$name must not be empty.');
+  }
+  return value;
+}
+
+int _positiveIntegerEnvironmentValue({
+  required String compileTimeValue,
+  required String? environmentValue,
+  required int defaultValue,
+  required String name,
+}) {
+  final value = compileTimeValue.isNotEmpty
+      ? compileTimeValue
+      : environmentValue?.trim().isNotEmpty == true
+      ? environmentValue!.trim()
+      : null;
+  if (value == null) return defaultValue;
+
+  final parsed = int.tryParse(value);
+  if (parsed == null || parsed <= 0) {
+    throw FormatException('$name must be a positive integer.');
+  }
+  if (parsed > 250) {
+    throw FormatException('$name must not exceed 250.');
+  }
+  return parsed;
 }

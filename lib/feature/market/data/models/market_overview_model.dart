@@ -13,6 +13,7 @@ class MarketOverviewModel extends MarketOverview {
     required super.defiDominancePercent,
     required super.topDefiCoinName,
     required super.topDefiCoinDominancePercent,
+    required super.inrPerUsd,
   });
 
   factory MarketOverviewModel.fromResponses({
@@ -23,13 +24,20 @@ class MarketOverviewModel extends MarketOverview {
     final defi = _responseData(defiResponse, 'DeFi');
     final marketCap = _object(global['total_market_cap'], 'total_market_cap');
     final volume = _object(global['total_volume'], 'total_volume');
+    final usdMarketCap = _number(marketCap['usd'], 'total_market_cap.usd');
+    final inrMarketCap = _number(marketCap['inr'], 'total_market_cap.inr');
+    if (usdMarketCap <= 0 || inrMarketCap <= 0) {
+      throw const FormatException(
+        'The global response must contain positive USD and INR market caps.',
+      );
+    }
     final fearAndGreed = _object(
       global['fear_and_greed_index'],
       'fear_and_greed_index',
     );
 
     return MarketOverviewModel(
-      marketCapUsd: _number(marketCap['usd'], 'total_market_cap.usd'),
+      marketCapUsd: usdMarketCap,
       volume24hUsd: _number(volume['usd'], 'total_volume.usd'),
       marketCapChange24hPercent: _number(
         global['market_cap_change_percentage_24h_usd'],
@@ -58,6 +66,7 @@ class MarketOverviewModel extends MarketOverview {
         defi['top_coin_defi_dominance'],
         'top_coin_defi_dominance',
       ),
+      inrPerUsd: inrMarketCap / usdMarketCap,
     );
   }
 

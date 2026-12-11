@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gecko/core/widgets/app_snackbar.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_bloc.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_event.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_state.dart';
@@ -61,15 +62,11 @@ class AddMoneyController extends ChangeNotifier {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            'Could not save your deposit: ${state.walletUpdateError}',
-          ),
-        ),
-      );
+    AppSnackBar.show(
+      context,
+      message: 'Could not save your deposit: ${state.walletUpdateError}',
+      type: AppSnackBarType.error,
+    );
   }
 
   Future<void> _showDepositConfirmation(BuildContext context) async {

@@ -36,9 +36,9 @@ class SwitchThemeBtn extends StatelessWidget {
                   child: Image.asset(
                     AppImageKey.theme,
                     color: context.color.onPrimary,
-                    height: 20.h,
+                    height: 15.h,
                     fit: BoxFit.cover,
-                    width: 20.w,
+                    width: 15.w,
                   ),
                 )
               : Container(

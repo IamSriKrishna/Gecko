@@ -14,17 +14,72 @@ import 'package:material_ui/material_ui.dart';
 class MarketController {
   MarketController._();
 
-  static String compactUsd(double amount) => NumberFormat.compactCurrency(
-    symbol: '\$',
-    decimalDigits: 2,
-  ).format(amount);
+  static String compactCurrency(
+    double amount, {
+    required String currencyCode,
+    required double? inrPerUsd,
+    String sourceCurrency = 'USD',
+  }) {
+    final converted = convertCurrency(
+      amount,
+      sourceCurrency: sourceCurrency,
+      targetCurrency: currencyCode,
+      inrPerUsd: inrPerUsd,
+    );
+    if (converted == null) return '—';
+    return NumberFormat.compactCurrency(
+      locale: currencyCode == 'INR' ? 'en_IN' : 'en_US',
+      name: currencyCode,
+      symbol: currencySymbol(currencyCode),
+      decimalDigits: 2,
+    ).format(converted);
+  }
 
-  static String assetPrice(double? amount, {int? decimalDigits}) {
+  static String assetPrice(
+    double? amount, {
+    required String currencyCode,
+    required String sourceCurrency,
+    required double? inrPerUsd,
+    int? decimalDigits,
+  }) {
     if (amount == null) return '—';
+    final converted = convertCurrency(
+      amount,
+      sourceCurrency: sourceCurrency,
+      targetCurrency: currencyCode,
+      inrPerUsd: inrPerUsd,
+    );
+    if (converted == null) return '—';
     return NumberFormat.currency(
-      symbol: '\$',
-      decimalDigits: decimalDigits ?? (amount.abs() >= 1 ? 2 : 4),
-    ).format(amount);
+      locale: currencyCode == 'INR' ? 'en_IN' : 'en_US',
+      name: currencyCode,
+      symbol: currencySymbol(currencyCode),
+      decimalDigits: decimalDigits ?? (converted.abs() >= 1 ? 2 : 4),
+    ).format(converted);
+  }
+
+  static String currencySymbol(String currencyCode) => switch (currencyCode) {
+    'INR' => '₹',
+    _ => '\$',
+  };
+
+  static double? convertCurrency(
+    double amount, {
+    required String sourceCurrency,
+    required String targetCurrency,
+    required double? inrPerUsd,
+  }) {
+    if (sourceCurrency == targetCurrency) return amount;
+    if (inrPerUsd == null || !inrPerUsd.isFinite || inrPerUsd <= 0) {
+      return null;
+    }
+    if (sourceCurrency == 'USD' && targetCurrency == 'INR') {
+      return amount * inrPerUsd;
+    }
+    if (sourceCurrency == 'INR' && targetCurrency == 'USD') {
+      return amount / inrPerUsd;
+    }
+    return null;
   }
 
   static String signedPercent(double? value) {

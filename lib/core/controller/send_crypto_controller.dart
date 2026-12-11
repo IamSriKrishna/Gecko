@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gecko/core/widgets/app_snackbar.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_bloc.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_event.dart';
 import 'package:gecko/feature/home/presentation/bloc/dashboard_state.dart';
@@ -68,15 +69,11 @@ class SendCryptoController extends ChangeNotifier {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            'Could not save your transfer: ${state.walletUpdateError}',
-          ),
-        ),
-      );
+    AppSnackBar.show(
+      context,
+      message: 'Could not save your transfer: ${state.walletUpdateError}',
+      type: AppSnackBarType.error,
+    );
   }
 
   Future<void> _showTransferConfirmation(
@@ -86,7 +83,7 @@ class SendCryptoController extends ChangeNotifier {
     await showTransferConfirmationDialog(
       context,
       amountLabel: formatCurrency(amount),
-      recipient: 'Demo wallet',
+      recipient: 'Transaction wallet',
       onBackToWallet: () => Navigator.of(context).maybePop(),
       onClose: _clearAmount,
     );

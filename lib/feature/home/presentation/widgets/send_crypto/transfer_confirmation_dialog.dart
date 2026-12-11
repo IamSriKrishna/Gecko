@@ -88,7 +88,7 @@ class _TransferConfirmationContent extends StatelessWidget {
           ),
           SizedBox(height: 6.h),
           Text(
-            'Demo complete. No real funds moved.',
+            'Transaction complete',
             textAlign: TextAlign.center,
             style: context.textStyles.bodySmall?.copyWith(
               color: context.color.onSecondary,

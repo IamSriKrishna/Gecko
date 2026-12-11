@@ -53,7 +53,7 @@ class AddMoneyBottomBar extends StatelessWidget {
                   ),
                   SizedBox(width: 5.w),
                   Text(
-                    'Demo transaction · no real funds are charged',
+                    'Transaction · no real funds are charged',
                     style: context.textStyles.bodySmall?.copyWith(
                       color: context.color.onSecondary,
                       fontSize: 10.sp,

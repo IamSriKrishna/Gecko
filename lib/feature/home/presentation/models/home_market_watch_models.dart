@@ -18,14 +18,14 @@ class HomeMarketWatchCoin {
   final double? changePercent1h;
   final double? changePercent7d;
   final double? priceChange24h;
-  final String currencySymbol;
+  final String quoteCurrency;
   final int? priceDecimalDigits;
   final List<double> trend;
   final String? imageUrl;
-  final String? marketCap;
-  final String? volume24h;
+  final double? marketCap;
+  final double? volume24h;
   final String? circulatingSupply;
-  final String? allTimeHigh;
+  final double? allTimeHigh;
 
   const HomeMarketWatchCoin({
     this.id = '',
@@ -36,7 +36,7 @@ class HomeMarketWatchCoin {
     required this.price,
     required this.changePercent,
     required this.trend,
-    this.currencySymbol = '\$',
+    this.quoteCurrency = 'USD',
     this.priceDecimalDigits,
     this.changePercent1h,
     this.changePercent7d,
